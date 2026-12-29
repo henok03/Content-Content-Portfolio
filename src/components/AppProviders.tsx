@@ -36,9 +36,9 @@ function subscribe(onStoreChange: () => void) {
 function getThemeSnapshot(): ThemeMode {
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    return saved === 'dark' || saved === 'light' ? saved : 'light';
+    return saved === 'dark' || saved === 'light' ? saved : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -59,7 +59,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   const theme = useSyncExternalStore<ThemeMode>(
     subscribe,
     getThemeSnapshot,
-    () => 'light'
+    () => 'dark'
   );
   const language = useSyncExternalStore<Language>(
     subscribe,
