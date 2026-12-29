@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lofty Haron — Content Creator, Host &amp; Digital Personality</title>
+    <meta
+      name="description"
+      content="Official portfolio, promotion packages, and business inquiries for Ethiopian content creator, host, and digital personality Lofty Haron."
+    />
+    <meta
+      name="keywords"
+      content="Lofty Haron, Ethiopian content creator, The Lofty Show, digital personality Ethiopia, TikTok Ethiopia, YouTube Ethiopia, brand collaborations, promotion packages"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:title"
+      content="Lofty Haron — Content Creator, Host &amp; Digital Personality"
+    />
+    <meta
+      property="og:description"
+      content="Official portfolio, promotion packages, and business inquiries for Ethiopian content creator, host, and digital personality Lofty Haron."
+    />
+    <meta property="og:site_name" content="Lofty Haron" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="/images/midnight_hero_portrait_1798366873971.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Lofty Haron — Content Creator, Host &amp; Digital Personality"
+    />
+    <meta
+      name="twitter:description"
+      content="Official portfolio, promotion packages, and business inquiries for Ethiopian content creator, host, and digital personality Lofty Haron."
+    />
+    <meta
+      name="twitter:image"
+      content="/images/midnight_hero_portrait_1798366873971.jpg"
+    />
+
+    <!-- Google Fonts: Archivo, DM Sans, Noto Sans Ethiopic & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Flash-free Theme & Language Initialization -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('lofty-cobalt-theme');
+          var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var lang = localStorage.getItem('lofty-lang');
+          if (lang === 'am' || lang === 'en') {
+            root.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (Schema.org Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lofty Haron",
+        "description": "Official portfolio, promotion packages, and business inquiries for Ethiopian content creator, host, and digital personality Lofty Haron.",
+        "jobTitle": "Content Creator · Host · Digital Personality",
+        "url": "https://loftyharon.com",
+        "sameAs": [
+          "https://www.tiktok.com/@loftyharon",
+          "https://www.youtube.com/@lofty_haron",
+          "https://www.instagram.com/loftyharon/"
+        ],
+        "email": "mailto:management@haron.com"
+      }
+    </script>
+  </head>
+  <body class="bg-canvas font-sans text-ink antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

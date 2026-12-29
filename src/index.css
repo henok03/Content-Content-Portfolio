@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-archivo), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-canvas-alt: var(--bg-canvas-alt);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-input-bg: var(--bg-input);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-cobalt: var(--cobalt-solid);
+  --color-cobalt-hover: var(--cobalt-solid-hover);
+  --color-cobalt-ink: var(--cobalt-ink);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --color-navy: var(--navy-panel);
+  --color-navy-fg: var(--navy-fg);
+}
+
+/* Light Mode (Default) — Cobalt Editorial Magazine on Warm Off-White (#F5F4EF) */
+:root {
+  color-scheme: light;
+  --font-archivo: "Archivo";
+  --font-dm-sans: "DM Sans";
+  --font-ethiopic: "Noto Sans Ethiopic";
+  --font-ibm-mono: "IBM Plex Mono";
+
+  --bg-canvas: #f5f4ef;
+  --bg-canvas-alt: #eceae2;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0eee7;
+  --bg-input: #ffffff;
+  --border-hairline: #d4d2c8;
+  --border-strong: #202124;
+
+  --text-primary: #202124;
+  --text-secondary: #43454e;
+  --text-muted: #656874;
+
+  --cobalt-solid: #2447e8;
+  --cobalt-solid-hover: #1936c2;
+  --cobalt-ink: #2447e8;
+  --cobalt-wash: #edf0fc;
+  --navy-panel: #14245c;
+  --navy-fg: #f5f4ef;
+  --accent-ring: #2447e8;
+}
+
+/* Dark Mode — Deep Navy Editorial (#14245C) with White Ink & Cobalt Accents */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0f1c49;
+  --bg-canvas-alt: #14245c;
+  --bg-surface: #1a2d6e;
+  --bg-surface-hover: #213785;
+  --bg-input: #0c173d;
+  --border-hairline: #2e448f;
+  --border-strong: #6e88db;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d5ddf6;
+  --text-muted: #98a9dc;
+
+  --cobalt-solid: #2447e8;
+  --cobalt-solid-hover: #3b5cf2;
+  --cobalt-ink: #82a4ff;
+  --cobalt-wash: rgba(36, 71, 232, 0.24);
+  --navy-panel: #0a1438;
+  --navy-fg: #ffffff;
+  --accent-ring: #82a4ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  /* Generous spacing & clean hierarchy for Amharic Ethiopic script */
+  html[lang="am"] body {
+    font-family: var(--font-ethiopic), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.72;
+  }
+
+  html[lang="am"] h1,
+  html[lang="am"] h2,
+  html[lang="am"] h3,
+  html[lang="am"] .font-display {
+    font-family: var(--font-ethiopic), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  ::selection {
+    background-color: #2447e8;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial cobalt/navy ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.editorial-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.editorial-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-marquee {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Crisp architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt-solid);
+}
+
+/* Hide scrollbars cleanly on touch-swipe horizontal carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
