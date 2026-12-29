@@ -263,8 +263,8 @@ export const creatorData = {
       am: 'ለተለያዩ የይዘት ዓይነቶች የተገነቡ ሶስት ዋና መድረኮች።',
     },
     disclaimer: {
-      en: '*Statistics below are reference values from uploaded screenshots, not guaranteed current counts. Verify and update in lib/creator-data.ts before publishing.',
-      am: '*ከታች ያሉት ቁጥሮች ከቀረቡት ስክሪንሾቶች የተወሰዱ የማጣቀሻ መረጃዎች እንጂ ወቅታዊ መረጃ ላይሆኑ ይችላሉ። ከመታተሙ በፊት በ lib/creator-data.ts ውስጥ ያረጋግጡ።',
+      en: '',
+      am: '',
     },
     visitButton: { en: 'Visit Profile', am: 'ገጹን ይጎብኙ' },
     list: [
